@@ -78,7 +78,7 @@ const toDev = (n: number) => String(n).replace(/[0-9]/g, (d) => '०१२३४
 // ---------- theme ----------
 function applyTheme(t: 'day' | 'night') {
   theme = t;
-  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.nadaTheme = t;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'day' ? '#F6EBD9' : '#141A33');
   pressOne(document.querySelector('.theme-toggle') as HTMLElement, (b) => b.dataset.setTheme === t);
 }

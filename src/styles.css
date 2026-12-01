@@ -3,7 +3,7 @@
    Night (Sandhyā, dusk): neel (indigo), diya-flame gold, mor (peacock) teal, haldi */
 
 :root,
-[data-theme='day'] {
+[data-nada-theme='day'] {
   --bg: #f6ebd9;
   --bg-dot: rgba(162, 80, 47, 0.13);
   --card: #fbf4e8;
@@ -26,7 +26,7 @@
   color-scheme: light;
 }
 
-[data-theme='night'] {
+[data-nada-theme='night'] {
   --bg: #141a33;
   --bg-dot: rgba(217, 164, 65, 0.1);
   --card: #1c2445;
