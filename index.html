@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Nāda — breath-paced sound meditation with tanpura, singing bowl and river, in spatial audio." />
+    <meta name="theme-color" content="#F6EBD9" />
+    <title>नाद · Nāda — sound meditation</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F6EBD9'/%3E%3Cpath d='M32 50 C 42 40, 40 24, 32 12 C 24 24, 22 40, 32 50 Z' fill='%23E8892B'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="band" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="brand">
+        <h1 class="dev display" lang="sa">नाद</h1>
+        <div>
+          <p class="iast">Nāda</p>
+          <p class="tag"><span class="dev" lang="hi">ध्वनि से शान्ति</span> · calm through sound</p>
+        </div>
+      </div>
+      <div class="seg theme-toggle" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="day"><span class="dev" lang="sa">प्रातः</span> Dawn</button>
+        <button type="button" data-set-theme="night"><span class="dev" lang="sa">सन्ध्या</span> Dusk</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-labelledby="stage-title">
+        <h2 id="stage-title" class="visually-hidden">Breath pacer</h2>
+        <div id="lotus" class="lotus"></div>
+        <p id="prompt" class="prompt" aria-live="polite">
+          <span class="dev" lang="hi">तैयार हों तो आरम्भ करें</span>
+          <span class="en">Begin when you are ready</span>
+        </p>
+        <p id="count" class="count">&nbsp;</p>
+
+        <div class="session-row">
+          <div class="seg" role="group" aria-label="Session length" id="duration">
+            <button type="button" data-min="5">5 min</button>
+            <button type="button" data-min="10">10 min</button>
+            <button type="button" data-min="20">20 min</button>
+            <button type="button" data-min="0"><span class="dev" lang="hi">खुला</span> Open</button>
+          </div>
+          <button type="button" id="go" class="go">
+            <span class="dev" lang="sa">आरम्भ</span>
+            <span class="en">Begin</span>
+          </button>
+          <p id="timer" class="timer">&nbsp;</p>
+        </div>
+        <p class="hint">Headphones bring the sounds around you. Keep the volume soft.</p>
+      </section>
+
+      <section class="panel" aria-label="Sound settings">
+        <article class="card">
+          <h3><span class="dev" lang="sa">श्वास</span> Breath</h3>
+          <label class="row" for="rate">
+            <span>Breaths per minute</span>
+            <output id="rate-out"></output>
+          </label>
+          <input id="rate" type="range" min="4.5" max="7" step="0.1" />
+          <p class="note">Most people settle best between 4.5 and 6.5. Changes apply from the next breath.</p>
+          <span class="row-label">In : out</span>
+          <div class="seg" role="group" aria-label="Inhale to exhale ratio" id="ratio">
+            <button type="button" data-fi="0.5">1 : 1</button>
+            <button type="button" data-fi="0.4">2 : 3</button>
+            <button type="button" data-fi="0.333">1 : 2</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3><span class="dev" lang="hi">तानपूरा</span> Tanpura</h3>
+          <label class="row" for="sa"><span>Sa (tonic)</span></label>
+          <select id="sa"></select>
+          <button type="button" id="hum" class="ghost">
+            <span class="dev" lang="hi">अपनी आवाज़ से मिलाएँ</span> · Tune Sa to my hum
+          </button>
+          <div id="hum-meter" class="meter" hidden><span></span></div>
+          <p id="hum-out" class="note" aria-live="polite"></p>
+          <span class="row-label">First string</span>
+          <div class="seg" role="group" aria-label="First string" id="first">
+            <button type="button" data-first="Pa">Pa</button>
+            <button type="button" data-first="Ma">Ma</button>
+            <button type="button" data-first="Ni">Ni</button>
+          </div>
+          <label class="row" for="lvl-tanpura"><span>Level</span></label>
+          <input id="lvl-tanpura" type="range" min="0" max="1" step="0.01" />
+        </article>
+
+        <article class="card">
+          <h3><span class="dev" lang="sa">पात्र</span> Singing bowl</h3>
+          <span class="row-label">Strike at the start of the inhale</span>
+          <div class="seg" role="group" aria-label="Bowl strike" id="bowl-every">
+            <button type="button" data-every="1">Every breath</button>
+            <button type="button" data-every="2">Every 2nd</button>
+            <button type="button" data-every="4">Every 4th</button>
+            <button type="button" data-every="0">Off</button>
+          </div>
+          <label class="row" for="lvl-bowl"><span>Level</span></label>
+          <input id="lvl-bowl" type="range" min="0" max="1" step="0.01" />
+        </article>
+
+        <article class="card">
+          <h3><span class="dev" lang="sa">नदी</span> River</h3>
+          <label class="row" for="lvl-river"><span>Level</span></label>
+          <input id="lvl-river" type="range" min="0" max="1" step="0.01" />
+          <p class="note">Flowing water behind you, on both sides.</p>
+        </article>
+
+        <article class="card">
+          <h3><span class="dev" lang="sa">आकाश</span> Space</h3>
+          <div class="seg" role="group" aria-label="Listening on" id="spatial">
+            <button type="button" data-spatial="headphones">Headphones</button>
+            <button type="button" data-spatial="speaker">Speaker</button>
+          </div>
+          <label class="row" for="reverb"><span>Stone chamber</span></label>
+          <input id="reverb" type="range" min="0" max="1" step="0.01" />
+          <p class="note">A reverb whose bass rings about ten times longer than its treble, like a small temple chamber.</p>
+        </article>
+
+        <article class="card">
+          <h3><span class="dev" lang="sa">सीमा</span> Volume</h3>
+          <input id="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume" />
+          <p class="note">Peaks are limited and every change glides, so nothing jumps out at you.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <details>
+        <summary>Why these sounds? <span class="dev" lang="hi">यह क्यों?</span></summary>
+        <ul id="evidence"></ul>
+        <p class="note">
+          Not using: 432 Hz or "Solfeggio" tunings, binaural beats, or chakra frequencies. No good evidence supports them.
+          Nāda is a practice aid, not a medical device.
+        </p>
+      </details>
+      <p class="credit">Phase 1 · sound engine · all sounds synthesised in your browser</p>
+    </footer>
+    <div class="band" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
